@@ -3,567 +3,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paper Asset untuk Kenyamanan Pendanaan | Milzon</title>
+<title>Form Booking - Teman Curhat & Ngopi</title>
 <style>
   :root{
-    --bg:#0b1220;
-    --panel:#111c33;
-    --panel2:#16243f;
-    --ink:#eef3fb;
-    --muted:#9fb0cc;
-    --gold:#d9a441;
-    --gold-soft:#f0c976;
-    --line:rgba(255,255,255,.08);
-    --green:#1ebe7a;
+    --coral:#D85A30;
+    --coral-dark:#712B13;
+    --coral-light:#FAECE7;
+    --cream:#FFF8F0;
+    --text:#2C2C2A;
+    --muted:#5F5E5A;
+    --border:#EFEDE6;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box;}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(1400px 700px at 50% -10%,#16243f 0%,var(--bg) 55%);
-    color:var(--ink);
-    line-height:1.6;
-    padding:32px 20px 70px;
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    padding:24px 16px 60px;
   }
-  .wrap{width:100%;max-width:960px;margin:0 auto}
-
-  .kicker{
-    display:inline-block;
-    font-size:12px;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:var(--gold);
-    border:1px solid var(--line);
-    padding:6px 12px;
-    border-radius:999px;
-    margin-bottom:22px;
+  .wrap{max-width:440px;margin:0 auto;}
+  h1{
+    font-size:24px;
+    font-weight:700;
+    color:var(--coral-dark);
+    text-align:center;
+    margin:8px 0 4px;
   }
-
-  h1{font-size:30px;line-height:1.3;font-weight:700;margin-bottom:14px;letter-spacing:-.01em;max-width:720px}
-  h1 .hl{color:var(--gold-soft)}
-  .lede{color:var(--muted);font-size:16px;margin-bottom:34px;max-width:640px}
-
-  h2{font-size:19px;margin:44px 0 16px;color:var(--gold-soft)}
-
-  /* value strip */
-  .vstrip{display:grid;gap:14px;grid-template-columns:1fr;margin-bottom:8px}
-  .vitem{
-    background:linear-gradient(160deg,rgba(217,164,65,.1),rgba(217,164,65,.02));
-    border:1px solid rgba(217,164,65,.28);
-    border-radius:16px;
-    padding:20px;
-  }
-  .vitem .vbig{
-    font-size:20px;font-weight:700;line-height:1.25;
-    color:var(--gold-soft);letter-spacing:-.01em;
-    margin-bottom:9px;
-  }
-  .vitem p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.6}
-
-  /* cards */
-  .cards{display:grid;gap:14px;grid-template-columns:1fr}
-  .card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:18px 20px;
-    display:flex;gap:14px;align-items:flex-start;
-  }
-  .ic{
-    flex:none;width:42px;height:42px;border-radius:11px;
-    display:flex;align-items:center;justify-content:center;font-size:20px;
-    background:rgba(217,164,65,.12);
-    border:1px solid rgba(217,164,65,.25);
-  }
-  .card h3{font-size:15px;margin-bottom:4px}
-  .card p{font-size:13.5px;color:var(--muted);margin:0}
-
-  /* dua kolom: ilustrasi + cocok untuk siapa */
-  .two-col{display:grid;gap:24px;grid-template-columns:1fr}
-
-  .illu{
-    background:linear-gradient(135deg,rgba(217,164,65,.12),rgba(217,164,65,.04));
-    border:1px solid rgba(217,164,65,.3);
-    border-radius:16px;
-    padding:22px;
-  }
-  .illu .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  td,th{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
-  td:last-child{text-align:right;font-weight:600}
-  tr:last-child td{border-bottom:none}
-  .big-row td{color:var(--gold-soft);font-size:15px}
-  .disc{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
-
-  .who{list-style:none}
-  .who li{
-    padding:10px 0 10px 26px;
-    position:relative;
-    font-size:14.5px;
+  p.sub{
+    text-align:center;
     color:var(--muted);
-    border-bottom:1px solid var(--line);
+    font-size:14px;
+    margin:0 0 28px;
   }
-  .who li:last-child{border-bottom:none}
-  .who li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
-
-  /* perbandingan */
-  .compare-table{
-    background:var(--panel);
-    border:1px solid var(--line);
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
     border-radius:16px;
-    padding:8px 18px 14px;
-    overflow-x:auto;
+    padding:24px 20px;
   }
-  .compare-table th{color:var(--gold-soft);font-size:13px;padding-top:14px}
-  .compare-table td{text-align:left;font-weight:400;color:var(--muted)}
-  .compare-table td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
-
-  /* proses */
-  .steps{display:grid;gap:14px;grid-template-columns:1fr}
-  .stepc{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:18px 20px;
-  }
-  .stepc .num{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:30px;height:30px;border-radius:999px;
-    background:rgba(217,164,65,.15);color:var(--gold-soft);
-    font-weight:700;font-size:14px;margin-bottom:10px;
-    border:1px solid rgba(217,164,65,.3);
-  }
-  .stepc h3{font-size:15px;margin-bottom:4px}
-  .stepc p{font-size:13.5px;color:var(--muted)}
-
-  /* FAQ */
-  details{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;
-    margin-bottom:11px;
-    overflow:hidden;
-  }
-  summary{
-    cursor:pointer;
-    padding:16px 18px;
-    font-size:15px;
+  label{
+    display:block;
+    font-size:14px;
     font-weight:600;
-    list-style:none;
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    margin:18px 0 8px;
+    color:var(--text);
   }
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--gold);font-size:20px;font-weight:400;flex:none}
-  details[open] summary::after{content:"−"}
-  details[open]{border-color:rgba(217,164,65,.35)}
-  .faq-body{padding:0 18px 16px;font-size:14px;color:var(--muted)}
-
-  /* flowchart */
-  .flow{display:flex;flex-direction:column;gap:0;margin:6px 0 4px}
-  .fstage{display:flex;gap:14px;align-items:flex-start}
-  .fnode{
-    flex:none;width:38px;height:38px;border-radius:999px;
-    display:flex;align-items:center;justify-content:center;
-    font-weight:700;font-size:15px;
-    background:var(--panel2);color:var(--gold-soft);
-    border:2px solid rgba(217,164,65,.45);
-    box-shadow:0 0 0 4px rgba(217,164,65,.08);
+  label:first-of-type{margin-top:0;}
+  input[type="text"],
+  input[type="tel"],
+  input[type="number"],
+  textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:15px;
+    background:var(--cream);
+    color:var(--text);
+    font-family:inherit;
   }
-  .fnode.gold{
-    background:linear-gradient(135deg,var(--gold),var(--gold-soft));
-    color:#1a1206;border-color:transparent;
+  input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--coral);
+    background:#fff;
   }
-  .fcard{
-    flex:1;background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:14px;padding:14px 16px;
+  textarea{resize:vertical;min-height:70px;}
+  select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:15px;
+    background:var(--cream);
+    color:var(--text);
+    font-family:inherit;
+    appearance:none;
+    -webkit-appearance:none;
   }
-  .fcard.win{
-    border-color:rgba(30,190,122,.4);
-    background:linear-gradient(135deg,rgba(30,190,122,.1),rgba(30,190,122,.02));
+  .hint{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
   }
-  .fcard h4{font-size:14.5px;margin-bottom:3px}
-  .fcard p{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
-  .ftag{
-    display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--gold);background:rgba(217,164,65,.1);
-    border:1px solid rgba(217,164,65,.25);
-    padding:2px 9px;border-radius:999px;margin-bottom:7px;
+  .estimate{
+    margin-top:20px;
+    background:var(--coral-light);
+    border-radius:12px;
+    padding:14px 16px;
   }
-  .farrow{
-    color:var(--gold);font-size:17px;line-height:1;
-    padding:7px 0 7px 12px;
+  .estimate-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:var(--text);
+    padding:4px 0;
   }
-
-  /* CTA */
-  .cta{display:flex;flex-direction:column;gap:12px;margin-top:40px;max-width:520px;margin-left:auto;margin-right:auto}
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    text-decoration:none;font-weight:600;font-size:16px;
-    padding:16px;border-radius:14px;
-    transition:transform .15s ease;
+  .estimate-row.highlight{
+    font-weight:700;
+    color:var(--coral-dark);
+    border-top:1px solid rgba(0,0,0,0.08);
+    margin-top:4px;
+    padding-top:8px;
   }
-  .btn:active{transform:scale(.98)}
-  .btn-wa{background:var(--green);color:#fff}
-  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14px;padding:13px}
-
-  .sign{text-align:center;margin-top:30px;color:var(--muted);font-size:13px}
-  .sign b{color:var(--ink)}
-
-  /* desktop */
-  @media(min-width:720px){
-    h1{font-size:38px}
-    .vstrip{grid-template-columns:1fr 1fr 1fr}
-    .cards{grid-template-columns:1fr 1fr}
-    .two-col{grid-template-columns:1.15fr 1fr;align-items:start}
-    .steps{grid-template-columns:1fr 1fr 1fr}
+  .estimate-note{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:10px;
+    line-height:1.5;
+  }
+  .radio-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .radio-group input{display:none;}
+  .radio-group label.opt{
+    margin:0;
+    flex:1 1 calc(50% - 4px);
+    text-align:center;
+    padding:12px 8px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:14px;
+    font-weight:500;
+    color:var(--text);
+    cursor:pointer;
+    transition:.15s;
+  }
+  .radio-group input:checked + label.opt{
+    background:var(--coral);
+    border-color:var(--coral);
+    color:#fff;
+  }
+  .radio-group.two-col label.opt{flex:1 1 calc(50% - 4px);}
+  .radio-group.gender label.opt{flex:1 1 calc(50% - 4px);}
+  .radio-group.layanan label.opt{flex:1 1 100%;text-align:left;padding:14px 16px;}
+  .conditional{
+    overflow:hidden;
+    max-height:1000px;
+    transition:max-height .2s ease;
+  }
+  .conditional.hidden{
+    max-height:0;
+  }
+  .error{
+    color:#a32d2d;
+    font-size:13px;
+    margin-top:6px;
+    display:none;
+  }
+  .error.show{display:block;}
+  button{
+    width:100%;
+    margin-top:28px;
+    padding:16px;
+    background:var(--coral);
+    color:var(--coral-light);
+    border:none;
+    border-radius:28px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  button:active{opacity:.9;}
+  .note{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:14px;
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <h1>Booking Teman Ngobrol</h1>
+  <p class="sub">Isi data berikut untuk mulai booking sesi curhat / ngopi / diskusi</p>
 
-  <span class="kicker">Paper Asset · Funding Comfort</span>
+  <div class="card">
+    <form id="bookingForm">
 
-  <h1>
-    Pendanaan yang nyaman bukan cuma soal cash flow — tapi soal <span class="hl">aset yang bisa dibaca lembaga</span>.
-  </h1>
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" placeholder="Nama lengkap">
+      <div class="error" id="err-nama">Nama wajib diisi</div>
 
-  <p class="lede">
-    Selain obligasi & SBN, ada satu kelas paper asset yang sering terlewat:
-    instrumen kontraktual bernilai tunai. Tercatat, terukur, dan bisa memperkuat
-    profil finansial Anda saat berhadapan dengan lembaga pendanaan.
-  </p>
+      <label for="wa">Nomor telepon / WhatsApp</label>
+      <input type="tel" id="wa" placeholder="08xxxxxxxxxx">
+      <div class="error" id="err-wa">Nomor WA wajib diisi</div>
 
-  <div class="vstrip">
-    <div class="vitem">
-      <div class="vbig">Aktif penuh<br>sejak awal</div>
-      <p>Nabung & investasi harus terkumpul dulu baru bernilai. Kontrak ini terbalik: nilai penuhnya berlaku sejak setoran pertama.</p>
-    </div>
-    <div class="vitem">
-      <div class="vbig">1 aset,<br>3 fungsi</div>
-      <p>Memperkuat profil di mata lembaga, bisa jadi agunan tambahan, dan jadi sumber likuiditas — dari satu kali pembentukan.</p>
-    </div>
-    <div class="vitem">
-      <div class="vbig">Cair saat aset lain<br>harus dijual</div>
-      <p>Saat pemiliknya berhenti produktif, properti & saham justru dilepas murah. Aset ini kebalikannya: mengalirkan dana masuk.</p>
-    </div>
-  </div>
+      <label for="umur">Umur</label>
+      <input type="number" id="umur" placeholder="Contoh: 28" min="18" max="80">
+      <div class="error" id="err-umur">Umur wajib diisi (minimal 18 tahun)</div>
 
-  <h2>Kenapa kelas aset ini menarik</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="ic">📄</div>
-      <div>
-        <h3>Tercatat & Terdokumentasi</h3>
-        <p>Nilai tunai tercantum hitam di atas putih dalam kontrak — mudah diverifikasi, mudah dibaca analis kredit.</p>
+      <label>Gender</label>
+      <div class="radio-group gender" id="genderGroup">
+        <input type="radio" name="gender" id="g-pria" value="Pria">
+        <label class="opt" for="g-pria">Pria</label>
+        <input type="radio" name="gender" id="g-wanita" value="Wanita">
+        <label class="opt" for="g-wanita">Wanita</label>
       </div>
-    </div>
-    <div class="card">
-      <div class="ic">💧</div>
-      <div>
-        <h3>Likuiditas Terencana</h3>
-        <p>Nilai tunai bisa diakses sesuai skema kontrak — jadi cadangan likuiditas kedua di luar rekening operasional usaha.</p>
+      <div class="error" id="err-gender">Pilih salah satu</div>
+
+      <label for="topic">Topik yang ingin dibahas</label>
+      <textarea id="topic" placeholder="Contoh: curhat soal kerjaan, diskusi bisnis, atau sekadar ngobrol santai"></textarea>
+      <div class="error" id="err-topic">Topik wajib diisi</div>
+
+      <label>Jenis layanan</label>
+      <div class="radio-group layanan" id="layananGroup">
+        <input type="radio" name="layanan" id="l-chat" value="Chat / Telpon" data-rate="50000">
+        <label class="opt" for="l-chat">Chat / Telpon &mdash; Rp50.000/jam</label>
+        <input type="radio" name="layanan" id="l-ketemu" value="Ketemu Langsung" data-rate="100000">
+        <label class="opt" for="l-ketemu">Ketemu Langsung &mdash; Rp100.000/jam</label>
+        <input type="radio" name="layanan" id="l-diskusi" value="Diskusi Topik Khusus" data-rate="150000">
+        <label class="opt" for="l-diskusi">Diskusi Topik Khusus &mdash; Rp150.000/jam</label>
       </div>
-    </div>
-    <div class="card">
-      <div class="ic">🏛️</div>
-      <div>
-        <h3>Memperkuat Profil Pendanaan</h3>
-        <p>Aset di luar properti & saham menunjukkan diversifikasi — sinyal positif bagi lembaga saat menilai kelayakan pendanaan.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="ic">🛡️</div>
-      <div>
-        <h3>Arus Kas Terlindungi</h3>
-        <p>Kalau pemilik usaha berhenti produktif karena hal tak terduga, instrumen ini justru mengalirkan dana — bukan menguras.</p>
-      </div>
-    </div>
-  </div>
+      <div class="error" id="err-layanan">Pilih salah satu layanan</div>
 
-  <h2>Posisinya di antara paper asset lain</h2>
-  <div class="compare-table">
-    <table>
-      <tr>
-        <th>Instrumen</th>
-        <th>Peran utama</th>
-        <th>Karakter</th>
-      </tr>
-      <tr>
-        <td>Obligasi / SBN</td>
-        <td>Imbal hasil berkala</td>
-        <td>Butuh dana besar di depan; nilai mengikuti pasar & tenor</td>
-      </tr>
-      <tr>
-        <td>Deposito</td>
-        <td>Parkir dana aman</td>
-        <td>Likuid, tapi nilai berhenti saat dana ditarik</td>
-      </tr>
-      <tr>
-        <td>Instrumen kontraktual bernilai tunai</td>
-        <td>Struktur aset + perlindungan arus kas</td>
-        <td>Dibangun bertahap lewat setoran terjadwal; nilai kontrak aktif penuh sejak awal</td>
-      </tr>
-    </table>
-    <p class="disc">Masing-masing punya peran berbeda — ini bukan pengganti, melainkan pelengkap struktur aset. Portofolio yang rapi biasanya memuat lebih dari satu kelas.</p>
-  </div>
-
-  <h2>Contoh ilustrasi</h2>
-  <div class="two-col">
-    <div class="illu">
-      <div class="label">Profil: Pengusaha, 40 th</div>
-      <table>
-        <tr><td>Setoran terjadwal</td><td>Rp 5 jt / bulan</td></tr>
-        <tr><td>Masa setor</td><td>5 tahun (total Rp 300 jt)</td></tr>
-        <tr><td>Nilai tunai terbentuk</td><td>bertahap sejak tahun pertama</td></tr>
-        <tr class="big-row"><td>Nilai kontrak aktif</td><td>hingga Rp 1 M+</td></tr>
-        <tr><td>Dana cair saat risiko besar<br>(sakit kritis / tutup usia)</td><td>100% nilai kontrak</td></tr>
-      </table>
-      <p class="disc">
-        *Ilustrasi umum, bukan penawaran resmi maupun jaminan hasil. Angka aktual mengikuti
-        profil usia, skema, dan ilustrasi resmi dari penerbit instrumen. Detail lengkap dibahas saat konsultasi.
-      </p>
-    </div>
-    <div>
-      <div class="illu" style="background:var(--panel);border-color:var(--line)">
-        <div class="label" style="color:var(--gold-soft)">Cocok untuk siapa</div>
-        <ul class="who">
-          <li>Pengusaha yang ingin diversifikasi di luar properti & bisnis inti</li>
-          <li>Broker / rekan yang punya klien butuh struktur aset lebih rapi</li>
-          <li>Pemilik usaha yang sedang / akan mengajukan pendanaan</li>
-          <li>Yang ingin likuiditas cadangan tanpa mengganggu modal kerja</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <h2>7 model umum: bangun paper asset + pendanaan project</h2>
-  <p class="lede" style="margin-bottom:18px">
-    Semua model di bawah ini sah dan lazim dipakai. Bedanya di sumber dana premi,
-    posisi agunan, dan seberapa berat bebannya di individu. Urut dari yang paling ringan.
-    <b style="color:var(--ink)">Anda tidak perlu paham semuanya — memetakan mana yang pas itu tugas saya.</b>
-    Dari sisi Anda, yang berjalan cuma dua hal: satu diskusi, lalu setoran terjadwal.
-  </p>
-
-  <details>
-    <summary>1 · Cash flow terpisah (baseline)</summary>
-    <div class="faq-body">
-      Premi dibayar dari arus kas pribadi/usaha; kredit project diajukan terpisah dengan agunan fisik.
-      Paling sederhana dan paling murah — tidak ada biaya bunga di sisi premi. Syaratnya: kas kuat.
-      <b style="color:var(--gold-soft)">Beban individu: rendah.</b>
-    </div>
-  </details>
-
-  <details>
-    <summary>2 · Kredit multiguna / equity release</summary>
-    <div class="faq-body">
-      Properti diagunkan → kredit multiguna cair → dana bebas digunakan, termasuk membentuk paper asset.
-      Sah selama akad kreditnya memang multiguna. Konsekuensinya: premi punya "harga bunga",
-      jadi masuk akal hanya kalau paper asset itu membuka nilai lebih besar — misalnya akses pendanaan lanjutan.
-      <b style="color:var(--gold-soft)">Beban individu: sedang–tinggi.</b>
-    </div>
-  </details>
-
-  <details>
-    <summary>3 · Premium financing resmi</summary>
-    <div class="faq-body">
-      Pembiayaan yang tujuannya eksplisit untuk premi instrumen bernilai besar, dengan instrumen itu
-      sendiri sebagai jaminan utama — properti tetap bebas untuk kredit project. Umum di Singapura/HK
-      untuk nasabah prioritas; di Indonesia tersedia terbatas lewat segmen private banking.
-      <b style="color:var(--gold-soft)">Beban individu: sedang.</b>
-    </div>
-  </details>
-
-  <details>
-    <summary>4 · Policy loan — pinjam dari nilai tunai sendiri</summary>
-    <div class="faq-body">
-      Setelah nilai tunai terbentuk, pemegang kontrak bisa meminjam hingga ±60–80% nilai tunai
-      langsung dari penerbit — tanpa agunan tambahan, tanpa BI checking. Bukan untuk pendanaan awal,
-      tapi jadi sumber likuiditas tahap lanjut (bridging ekspansi, kebutuhan mendesak).
-      <b style="color:var(--gold-soft)">Beban individu: rendah.</b>
-    </div>
-  </details>
-
-  <details>
-    <summary>5 · Nilai tunai sebagai agunan tambahan</summary>
-    <div class="faq-body">
-      Nilai tunai di-assign ke bank sebagai penguat agunan kredit project. Tidak semua bank menerima
-      dan nilainya dipotong (haircut), tapi ini cara paper asset benar-benar "bekerja" untuk pendanaan —
-      bukan sekadar mempercantik profil. Aset yang sudah ada dimanfaatkan ulang.
-      <b style="color:var(--gold-soft)">Beban individu: rendah.</b>
-    </div>
-  </details>
-
-  <details>
-    <summary>6 · Keyman via perusahaan (PT)</summary>
-    <div class="faq-body">
-      Perusahaan yang membeli instrumen atas figur kunci (founder/direktur); premi menjadi beban
-      perusahaan, dan kredit produktif diajukan atas nama PT dengan business plan. Individu hampir
-      tidak menanggung apa pun secara pribadi. Untuk project skala besar, struktur entitas ini
-      biasanya memang dibutuhkan — analis kredit lebih nyaman membaca PT daripada perorangan.
-      <b style="color:var(--gold-soft)">Beban individu: paling rendah.</b>
-    </div>
-  </details>
-
-  <details>
-    <summary>7 · Hybrid bank + investor dengan term terbatas</summary>
-    <div class="faq-body">
-      Sebagian project dibiayai kredit bank, sebagian oleh investor dengan skema terbatas —
-      revenue sharing dengan cap, atau convertible note — bukan bagi hasil permanen. Investor mendapat
-      return yang fair lalu selesai; kendali kembali penuh ke pemilik ide. Cicilan bank lebih ringan,
-      tapi perlu perjanjian yang dirancang rapi (notaris).
-      <b style="color:var(--gold-soft)">Beban individu: rendah–sedang.</b>
-    </div>
-  </details>
-
-  <div class="illu" style="margin-top:18px">
-    <div class="label">Pola kombinasi yang paling efisien</div>
-
-    <div class="flow">
-      <div class="fstage">
-        <div class="fnode">1</div>
-        <div class="fcard">
-          <div class="ftag">Model 2 / 3</div>
-          <h4>Bentuk paper asset</h4>
-          <p>Kredit multiguna atau premium financing → instrumen bernilai kontrak penuh aktif sejak awal.</p>
+      <div class="conditional" id="tempatWrap">
+        <label>Tempat</label>
+        <div class="radio-group two-col" id="tempatGroup">
+          <input type="radio" name="tempat" id="t-ngopi" value="Ngopi">
+          <label class="opt" for="t-ngopi">Ngopi</label>
+          <input type="radio" name="tempat" id="t-mall" value="Di Mall">
+          <label class="opt" for="t-mall">Di Mall</label>
+          <input type="radio" name="tempat" id="t-cafe" value="Cafe">
+          <label class="opt" for="t-cafe">Cafe</label>
+          <input type="radio" name="tempat" id="t-lobby" value="Lobby Hotel/Apartment">
+          <label class="opt" for="t-lobby">Lobby Hotel/Apartment</label>
         </div>
-      </div>
-      <div class="farrow">↓</div>
-      <div class="fstage">
-        <div class="fnode">2</div>
-        <div class="fcard">
-          <div class="ftag">Model 5</div>
-          <h4>Perkuat kredit tahap 1</h4>
-          <p>Nilai tunai jadi agunan tambahan / penguat profil → pendanaan project pertama cair.</p>
-        </div>
-      </div>
-      <div class="farrow">↓</div>
-      <div class="fstage">
-        <div class="fnode">3</div>
-        <div class="fcard">
-          <div class="ftag">Model 4</div>
-          <h4>Likuiditas tahap lanjut</h4>
-          <p>Nilai tunai tumbuh → policy loan untuk bridging ekspansi, tanpa agunan baru, tanpa BI checking.</p>
-        </div>
-      </div>
-      <div class="farrow">↓</div>
-      <div class="fstage">
-        <div class="fnode">4</div>
-        <div class="fcard">
-          <div class="ftag">Model 6</div>
-          <h4>Migrasi ke skala besar</h4>
-          <p>Project matang → struktur pindah ke PT (keyman), beban lepas dari individu sepenuhnya.</p>
-        </div>
-      </div>
-      <div class="farrow">↓</div>
-      <div class="fstage">
-        <div class="fnode gold">★</div>
-        <div class="fcard win">
-          <h4>1 paper asset, 3 fungsi</h4>
-          <p><b>Profil</b> di mata lembaga · <b>Agunan</b> penguat kredit · <b>Likuiditas</b> cadangan — dari satu kali pembentukan.</p>
-        </div>
-      </div>
-    </div>
+        <div class="error" id="err-tempat">Pilih salah satu tempat</div>
 
-    <p class="disc">
-      Rambu-rambu di semua model: jenis akad kredit harus sesuai penggunaan dananya, seluruh proses
-      lewat jalur resmi lembaga, dan pembentukan instrumen mengikuti ketentuan underwriting penerbit secara terbuka.
-      Struktur mana yang pas berbeda per profil — itu yang kita petakan saat diskusi.
-    </p>
+        <label for="transport">Estimasi biaya transport ke lokasi (Rp)</label>
+        <input type="number" id="transport" placeholder="Contoh: 30000" min="0" step="1000">
+        <div class="hint">Harga jasa belum termasuk makan/minum &amp; transport. Transport dibayar penuh di muka bersama DP.</div>
+      </div>
+
+      <label for="jam">Estimasi durasi</label>
+      <select id="jam">
+        <option value="1">1 jam</option>
+        <option value="2">2 jam</option>
+        <option value="3">3 jam</option>
+        <option value="4">4 jam</option>
+        <option value="5">5 jam</option>
+        <option value="6">6 jam</option>
+      </select>
+      <div class="error" id="err-jam">Pilih estimasi durasi</div>
+
+      <div class="estimate" id="estimateBox">
+        <div class="estimate-row">
+          <span>Tarif jasa</span>
+          <span id="rateOut">Rp50.000/jam</span>
+        </div>
+        <div class="estimate-row">
+          <span>Total jasa</span>
+          <span id="totalOut">Rp50.000</span>
+        </div>
+        <div class="estimate-row" id="transportRow">
+          <span>Transport</span>
+          <span id="transportOut">Rp0</span>
+        </div>
+        <div class="estimate-row highlight">
+          <span>DP (50% jasa + transport)</span>
+          <span id="dpOut">Rp25.000</span>
+        </div>
+        <div class="estimate-row">
+          <span>Sisa dibayar di tempat</span>
+          <span id="sisaOut">Rp25.000</span>
+        </div>
+        <div class="estimate-note">*Belum termasuk biaya makan/minum. Transport dibayar penuh di muka bersama DP.</div>
+      </div>
+
+      <button type="submit">Kirim via WhatsApp</button>
+      <p class="note">Data akan dikirim langsung ke WhatsApp admin untuk konfirmasi booking</p>
+    </form>
   </div>
-
-  <h2>Prosesnya simpel</h2>
-  <div class="steps">
-    <div class="stepc">
-      <div class="num">1</div>
-      <h3>Diskusi 15 menit</h3>
-      <p>Via WhatsApp / call. Kita petakan kebutuhan: struktur aset, rencana pendanaan, dan kapasitas setoran. Tanpa kewajiban apa pun.</p>
-    </div>
-    <div class="stepc">
-      <div class="num">2</div>
-      <h3>Ilustrasi personal</h3>
-      <p>Saya siapkan simulasi angka resmi sesuai usia & profil Anda — hitam di atas putih, bisa dipelajari dulu dengan tenang.</p>
-    </div>
-    <div class="stepc">
-      <div class="num">3</div>
-      <h3>Aktivasi & pendampingan</h3>
-      <p>Kalau cocok, aktivasi bisa selesai dalam hitungan hari. Saya dampingi jangka panjang, termasuk saat klaim atau akses nilai tunai.</p>
-    </div>
-  </div>
-
-  <h2>Tanya jawab</h2>
-
-  <details>
-    <summary>Kok kesannya ribet — banyak model, banyak tahap?</summary>
-    <div class="faq-body">
-      Yang ribet itu dunia pendanaannya — memang begitu, dengan atau tanpa paper asset.
-      Justru instrumen ini yang menyederhanakan: dari sisi Anda hanya ada <b style="color:var(--ink)">satu kontrak
-      dan setoran terjadwal</b>. Selesai. Tujuh model di atas itu peta kerja saya, bukan PR Anda —
-      sama seperti Anda tidak perlu paham struktur kredit sindikasi untuk mengajukan KPR.
-      Bandingkan dengan alternatifnya: menyusun agunan tambahan dari properti (appraisal, notaris, pajak, berbulan-bulan)
-      atau nego ulang term investor setiap putaran. Satu diskusi 15 menit, saya tunjukkan versi sederhananya untuk kasus Anda.
-    </div>
-  </details>
-
-  <details>
-    <summary>Ini produk apa sebenarnya?</summary>
-    <div class="faq-body">
-      Instrumen kontraktual berbasis proteksi yang memiliki komponen nilai tunai — diterbitkan oleh lembaga keuangan berizin dan diawasi OJK. Jadi bukan obligasi, bukan saham, dan bukan skema investasi. Fungsinya di portofolio: memperkuat struktur aset sekaligus melindungi arus kas. Nama penerbit dan detail produk saya buka lengkap saat diskusi.
-    </div>
-  </details>
-
-  <details>
-    <summary>Bedanya dengan obligasi / SBN apa?</summary>
-    <div class="faq-body">
-      Obligasi/SBN butuh dana besar di depan dan perannya menghasilkan imbal hasil berkala. Instrumen ini kebalikannya: dibangun bertahap lewat setoran terjadwal, tapi nilai kontraknya aktif penuh sejak awal. Perannya bukan cari imbal hasil tertinggi — melainkan kepastian struktur aset dan perlindungan arus kas.
-    </div>
-  </details>
-
-  <details>
-    <summary>Nilai tunainya bisa diakses kapan?</summary>
-    <div class="faq-body">
-      Nilai tunai terbentuk bertahap sejak tahun-tahun awal dan bisa diakses sesuai skema kontrak — misalnya untuk kebutuhan likuiditas mendesak, tanpa harus menutup kontraknya. Aturan detail (kapan, berapa persen, konsekuensinya) berbeda per skema, dan itu yang kita hitung bareng di ilustrasi personal.
-    </div>
-  </details>
-
-  <details>
-    <summary>Apakah bisa mendukung pengajuan pendanaan?</summary>
-    <div class="faq-body">
-      Aset yang tercatat dan bernilai tunai memperkuat profil finansial saat lembaga menilai kelayakan — menunjukkan disiplin finansial dan diversifikasi. Untuk skema yang lebih spesifik (misalnya aset sebagai penunjang agunan), tergantung kebijakan masing-masing lembaga; saya juga punya jaringan lembaga pendanaan yang bisa dihubungkan sesuai kebutuhan.
-    </div>
-  </details>
-
-  <details>
-    <summary>Risikonya apa?</summary>
-    <div class="faq-body">
-      Dua yang utama: (1) komponen nilai tunai mengikuti kinerja instrumen penempatan dananya — angka di ilustrasi adalah proyeksi, bukan jaminan; (2) berhenti setor terlalu dini bisa membuat nilai tunai belum optimal. Karena itu penting menyesuaikan besaran setoran dengan kapasitas riil — itu bagian dari diskusi awal.
-    </div>
-  </details>
-
-  <details>
-    <summary>Minimal mulai dari berapa?</summary>
-    <div class="faq-body">
-      Fleksibel — skema bisa disusun dari kisaran Rp 1–2 jutaan per bulan sampai setoran tunggal (single) untuk yang ingin langsung membentuk aset besar. Angka pastinya menyesuaikan usia dan tujuan, dihitung di ilustrasi personal.
-    </div>
-  </details>
-
-  <details>
-    <summary>Saya broker — ada skema kerja sama?</summary>
-    <div class="faq-body">
-      Ada. Kalau Anda punya klien yang cocok dengan profil ini, kita bisa atur skema referral / kolaborasi yang fair dan transparan. Japri saja, kita bahas empat mata.
-    </div>
-  </details>
-
-  <div class="cta">
-    <a class="btn btn-wa" href="https://wa.me/6281262591127?text=Halo%20Milzon%2C%20saya%20tertarik%20info%20paper%20asset%20untuk%20kenyamanan%20pendanaan.%20Boleh%20dijadwalkan%20diskusi%3F">
-      💬 Jadwalkan Diskusi 15 Menit
-    </a>
-  </div>
-
-  <p class="sign">
-    <b>Milzon</b> · Financial Advisor & Funding Network<br>
-    @milzon.latief.fin
-  </p>
 </div>
+
+<script>
+  // Ganti nomor ini dengan nomor WA admin (format: 62xxxxxxxxxxx tanpa +/0 di depan)
+  const ADMIN_WA_NUMBER = "6281234567890";
+
+  const form = document.getElementById('bookingForm');
+  const jamSelect = document.getElementById('jam');
+  const transportInput = document.getElementById('transport');
+  const tempatWrap = document.getElementById('tempatWrap');
+  const transportRow = document.getElementById('transportRow');
+  const rateOut = document.getElementById('rateOut');
+  const totalOut = document.getElementById('totalOut');
+  const transportOut = document.getElementById('transportOut');
+  const dpOut = document.getElementById('dpOut');
+  const sisaOut = document.getElementById('sisaOut');
+
+  function formatRupiah(n){
+    return 'Rp' + n.toLocaleString('id-ID');
+  }
+
+  function getRate(){
+    const layananInput = document.querySelector('input[name="layanan"]:checked');
+    return layananInput ? Number(layananInput.dataset.rate) : 50000;
+  }
+
+  function isTatapMuka(){
+    const layananInput = document.querySelector('input[name="layanan"]:checked');
+    return layananInput && layananInput.value !== 'Chat / Telpon';
+  }
+
+  function toggleTempat(){
+    const show = isTatapMuka();
+    tempatWrap.classList.toggle('hidden', !show);
+    transportRow.style.display = show ? 'flex' : 'none';
+    if(!show){
+      transportInput.value = '';
+      document.querySelectorAll('input[name="tempat"]').forEach(r => r.checked = false);
+      showError('err-tempat', false);
+    }
+    updateEstimate();
+  }
+
+  function updateEstimate(){
+    const jam = Number(jamSelect.value) || 1;
+    const rate = getRate();
+    const transport = isTatapMuka() ? (Number(transportInput.value) || 0) : 0;
+    const totalJasa = jam * rate;
+    const dpJasa = Math.round(totalJasa * 0.5);
+    const dp = dpJasa + transport;
+    const sisa = totalJasa - dpJasa;
+
+    rateOut.textContent = formatRupiah(rate) + '/jam';
+    totalOut.textContent = formatRupiah(totalJasa);
+    transportOut.textContent = formatRupiah(transport);
+    dpOut.textContent = formatRupiah(dp);
+    sisaOut.textContent = formatRupiah(sisa);
+  }
+
+  jamSelect.addEventListener('change', updateEstimate);
+  transportInput.addEventListener('input', updateEstimate);
+  document.getElementById('layananGroup').addEventListener('change', toggleTempat);
+
+  function showError(id, show){
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('show', show);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const nama = document.getElementById('nama').value.trim();
+    const wa = document.getElementById('wa').value.trim();
+    const umur = document.getElementById('umur').value.trim();
+    const genderInput = document.querySelector('input[name="gender"]:checked');
+    const topic = document.getElementById('topic').value.trim();
+    const layananInput = document.querySelector('input[name="layanan"]:checked');
+    const tempatInput = document.querySelector('input[name="tempat"]:checked');
+    const jam = Number(jamSelect.value);
+    const tatapMuka = isTatapMuka();
+
+    let valid = true;
+
+    showError('err-nama', nama === ''); if(nama==='') valid = false;
+    showError('err-wa', wa === ''); if(wa==='') valid = false;
+    showError('err-umur', umur === '' || Number(umur) < 18); if(umur==='' || Number(umur) < 18) valid = false;
+    showError('err-gender', !genderInput); if(!genderInput) valid = false;
+    showError('err-topic', topic === ''); if(topic==='') valid = false;
+    showError('err-layanan', !layananInput); if(!layananInput) valid = false;
+    showError('err-tempat', tatapMuka && !tempatInput); if(tatapMuka && !tempatInput) valid = false;
+    showError('err-jam', !jam || jam < 1); if(!jam || jam < 1) valid = false;
+
+    if(!valid) return;
+
+    const gender = genderInput.value;
+    const layanan = layananInput.value;
+    const tempat = tatapMuka ? tempatInput.value : '-';
+    const rate = getRate();
+    const transport = tatapMuka ? (Number(transportInput.value) || 0) : 0;
+    const totalJasa = jam * rate;
+    const dpJasa = Math.round(totalJasa * 0.5);
+    const dp = dpJasa + transport;
+    const sisa = totalJasa - dpJasa;
+
+    const message =
+`Halo, saya mau booking sesi teman ngobrol:
+
+Nama: ${nama}
+No. WA: ${wa}
+Umur: ${umur}
+Gender: ${gender}
+Topik: ${topic}
+Jenis layanan: ${layanan}
+Tempat: ${tempat}
+Estimasi durasi: ${jam} jam
+
+Total jasa: ${formatRupiah(totalJasa)}
+Transport: ${formatRupiah(transport)}
+DP (50% jasa + transport): ${formatRupiah(dp)}
+Sisa dibayar di tempat: ${formatRupiah(sisa)}
+
+*Belum termasuk makan/minum
+Mohon info jadwal & konfirmasinya ya. Terima kasih!`;
+
+    const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  });
+
+  // Clear error as soon as user fixes the field
+  ['nama','wa','umur','topic'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', ()=> showError('err-'+id, false));
+  });
+  document.getElementById('genderGroup').addEventListener('change', ()=> showError('err-gender', false));
+  document.getElementById('tempatGroup').addEventListener('change', ()=> showError('err-tempat', false));
+
+  toggleTempat();
+</script>
 </body>
 </html>
