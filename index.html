@@ -173,6 +173,17 @@
     color:var(--muted);
     margin-top:14px;
   }
+  .formError{
+    display:none;
+    background:#FBE9E9;
+    color:#a32d2d;
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:13px;
+    text-align:center;
+    margin-top:18px;
+  }
+  .formError.show{display:block;}
 </style>
 </head>
 <body>
@@ -274,6 +285,7 @@
       </div>
 
       <button type="submit">Kirim via WhatsApp</button>
+      <div class="formError" id="formError">Mohon lengkapi data yang wajib diisi di atas ya 🙏</div>
       <p class="note">Data akan dikirim langsung ke WhatsApp admin untuk konfirmasi booking</p>
     </form>
   </div>
@@ -359,17 +371,35 @@
     const tatapMuka = isTatapMuka();
 
     let valid = true;
+    let firstInvalidEl = null;
 
-    showError('err-nama', nama === ''); if(nama==='') valid = false;
-    showError('err-wa', wa === ''); if(wa==='') valid = false;
-    showError('err-umur', umur === '' || Number(umur) < 18); if(umur==='' || Number(umur) < 18) valid = false;
-    showError('err-gender', !genderInput); if(!genderInput) valid = false;
-    showError('err-topic', topic === ''); if(topic==='') valid = false;
-    showError('err-layanan', !layananInput); if(!layananInput) valid = false;
-    showError('err-tempat', tatapMuka && !tempatInput); if(tatapMuka && !tempatInput) valid = false;
-    showError('err-jam', !jam || jam < 1); if(!jam || jam < 1) valid = false;
+    function markInvalid(condition, errId, fieldEl){
+      showError(errId, condition);
+      if(condition){
+        valid = false;
+        if(!firstInvalidEl) firstInvalidEl = fieldEl;
+      }
+    }
 
-    if(!valid) return;
+    markInvalid(nama === '', 'err-nama', document.getElementById('nama'));
+    markInvalid(wa === '', 'err-wa', document.getElementById('wa'));
+    markInvalid(umur === '' || Number(umur) < 18, 'err-umur', document.getElementById('umur'));
+    markInvalid(!genderInput, 'err-gender', document.getElementById('genderGroup'));
+    markInvalid(topic === '', 'err-topic', document.getElementById('topic'));
+    markInvalid(!layananInput, 'err-layanan', document.getElementById('layananGroup'));
+    markInvalid(tatapMuka && !tempatInput, 'err-tempat', document.getElementById('tempatGroup'));
+    markInvalid(!jam || jam < 1, 'err-jam', jamSelect);
+
+    const formErrorEl = document.getElementById('formError');
+
+    if(!valid){
+      formErrorEl.classList.add('show');
+      if(firstInvalidEl){
+        firstInvalidEl.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      return;
+    }
+    formErrorEl.classList.remove('show');
 
     const gender = genderInput.value;
     const layanan = layananInput.value;
@@ -402,7 +432,13 @@ Sisa dibayar di tempat: ${formatRupiah(sisa)}
 Mohon info jadwal & konfirmasinya ya. Terima kasih!`;
 
     const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
+
+    // window.open bisa diblokir di browser dalam-app (WA/IG) atau sandbox preview.
+    // Kalau diblokir, fallback langsung redirect di tab yang sama.
+    const newTab = window.open(url, '_blank');
+    if(!newTab || newTab.closed || typeof newTab.closed === 'undefined'){
+      window.location.href = url;
+    }
   });
 
   // Clear error as soon as user fixes the field
